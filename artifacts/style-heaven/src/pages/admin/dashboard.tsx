@@ -1,4 +1,5 @@
 import { useGetAdminDashboard, useGetRevenueAnalytics, useGetTopProducts } from "@workspace/api-client-react";
+import { AdminLayout } from "@/components/layout/AdminLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer } from "recharts";
 import { Package, ShoppingBag, Users, Store, IndianRupee, Clock } from "lucide-react";
@@ -9,7 +10,11 @@ export default function AdminDashboard() {
   const { data: topProducts } = useGetTopProducts();
 
   if (isLoading || !dashboard) {
-    return <div className="p-8 text-center">Loading dashboard...</div>;
+    return (
+      <AdminLayout>
+        <div className="p-8 text-center text-muted-foreground">Loading dashboard...</div>
+      </AdminLayout>
+    );
   }
 
   const statCards = [
@@ -22,6 +27,7 @@ export default function AdminDashboard() {
   ];
 
   return (
+    <AdminLayout>
     <div className="container mx-auto px-4 py-8">
       <h1 className="text-3xl font-bold mb-8">Admin Dashboard</h1>
       
@@ -102,5 +108,6 @@ export default function AdminDashboard() {
         </Card>
       </div>
     </div>
+    </AdminLayout>
   );
 }

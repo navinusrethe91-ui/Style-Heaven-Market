@@ -10,8 +10,17 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
+
 import AdminEntry from "@/pages/admin/entry";
 import AdminDashboard from "@/pages/admin/dashboard";
+import AdminProducts from "@/pages/admin/products";
+import AdminOrders from "@/pages/admin/orders";
+import AdminUsers from "@/pages/admin/users";
+import AdminSellers from "@/pages/admin/sellers";
+import AdminCategories from "@/pages/admin/categories";
+import AdminBanners from "@/pages/admin/banners";
+import AdminCoupons from "@/pages/admin/coupons";
+
 import SellerDashboard from "@/pages/seller/dashboard";
 import Products from "@/pages/products/index";
 import ProductDetail from "@/pages/products/detail";
@@ -49,6 +58,9 @@ function ProtectedRoute({ component: Component, roles = [], params }: { componen
   return <Component params={params} />;
 }
 
+const ADMIN = ['admin'];
+const SELLER_ADMIN = ['seller', 'admin'];
+
 function Router() {
   return (
     <div className="flex flex-col min-h-[100dvh]">
@@ -70,9 +82,16 @@ function Router() {
           </Route>
 
           <Route path="/admin" component={AdminEntry} />
-          <Route path="/admin/dashboard" component={() => <ProtectedRoute component={AdminDashboard} roles={['admin']} />} />
+          <Route path="/admin/dashboard" component={() => <ProtectedRoute component={AdminDashboard} roles={ADMIN} />} />
+          <Route path="/admin/products" component={() => <ProtectedRoute component={AdminProducts} roles={ADMIN} />} />
+          <Route path="/admin/orders" component={() => <ProtectedRoute component={AdminOrders} roles={ADMIN} />} />
+          <Route path="/admin/users" component={() => <ProtectedRoute component={AdminUsers} roles={ADMIN} />} />
+          <Route path="/admin/sellers" component={() => <ProtectedRoute component={AdminSellers} roles={ADMIN} />} />
+          <Route path="/admin/categories" component={() => <ProtectedRoute component={AdminCategories} roles={ADMIN} />} />
+          <Route path="/admin/banners" component={() => <ProtectedRoute component={AdminBanners} roles={ADMIN} />} />
+          <Route path="/admin/coupons" component={() => <ProtectedRoute component={AdminCoupons} roles={ADMIN} />} />
 
-          <Route path="/seller/dashboard" component={() => <ProtectedRoute component={SellerDashboard} roles={['seller', 'admin']} />} />
+          <Route path="/seller/dashboard" component={() => <ProtectedRoute component={SellerDashboard} roles={SELLER_ADMIN} />} />
 
           <Route component={NotFound} />
         </Switch>
