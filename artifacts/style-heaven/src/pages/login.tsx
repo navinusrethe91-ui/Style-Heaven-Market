@@ -35,7 +35,13 @@ export default function Login() {
       onSuccess: (response) => {
         login(response.token, response.user);
         toast({ title: "Logged in successfully" });
-        setLocation("/");
+        if (response.user.role === 'admin') {
+          setLocation('/admin/dashboard');
+        } else if (response.user.role === 'seller') {
+          setLocation('/seller/dashboard');
+        } else {
+          setLocation('/');
+        }
       },
       onError: (error: any) => {
         toast({

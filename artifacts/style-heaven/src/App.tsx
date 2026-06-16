@@ -12,9 +12,14 @@ import Login from "@/pages/login";
 import Register from "@/pages/register";
 import AdminEntry from "@/pages/admin/entry";
 import AdminDashboard from "@/pages/admin/dashboard";
+import SellerDashboard from "@/pages/seller/dashboard";
 import Products from "@/pages/products/index";
 import ProductDetail from "@/pages/products/detail";
 import Cart from "@/pages/cart";
+import Checkout from "@/pages/checkout";
+import Wishlist from "@/pages/wishlist";
+import Orders from "@/pages/orders/index";
+import OrderDetail from "@/pages/orders/detail";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -25,7 +30,7 @@ const queryClient = new QueryClient({
   },
 });
 
-function ProtectedRoute({ component: Component, roles = [] }: { component: any, roles?: string[] }) {
+function ProtectedRoute({ component: Component, roles = [], params }: { component: any, roles?: string[], params?: any }) {
   const { user, isLoading } = useAuth();
   const [, setLocation] = useLocation();
 
@@ -41,7 +46,7 @@ function ProtectedRoute({ component: Component, roles = [] }: { component: any, 
     return null;
   }
 
-  return <Component />;
+  return <Component params={params} />;
 }
 
 function Router() {
@@ -55,11 +60,20 @@ function Router() {
           <Route path="/register" component={Register} />
           <Route path="/products" component={Products} />
           <Route path="/products/:id" component={ProductDetail} />
+
           <Route path="/cart" component={() => <ProtectedRoute component={Cart} />} />
-          
+          <Route path="/checkout" component={() => <ProtectedRoute component={Checkout} />} />
+          <Route path="/wishlist" component={() => <ProtectedRoute component={Wishlist} />} />
+          <Route path="/orders" component={() => <ProtectedRoute component={Orders} />} />
+          <Route path="/orders/:id">
+            {(params) => <ProtectedRoute component={OrderDetail} params={params} />}
+          </Route>
+
           <Route path="/admin" component={AdminEntry} />
           <Route path="/admin/dashboard" component={() => <ProtectedRoute component={AdminDashboard} roles={['admin']} />} />
-          
+
+          <Route path="/seller/dashboard" component={() => <ProtectedRoute component={SellerDashboard} roles={['seller', 'admin']} />} />
+
           <Route component={NotFound} />
         </Switch>
       </main>
