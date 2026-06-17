@@ -14,6 +14,7 @@ import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
 import { Plus, Pencil, Trash2, Search, Package } from "lucide-react";
 import type { Product, ProductInput } from "@workspace/api-client-react";
+import { ImageUploader } from "@/components/ImageUploader";
 
 const EMPTY_FORM: ProductInput = {
   name: "",
@@ -39,7 +40,6 @@ function ProductForm({
   isPending: boolean;
 }) {
   const [form, setForm] = useState<ProductInput>(initial);
-  const [imageInput, setImageInput] = useState((initial.images ?? []).join("\n"));
 
   const { data: categories } = useListCategories({
     query: { queryKey: getListCategoriesQueryKey() }
@@ -50,8 +50,7 @@ function ProductForm({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const images = imageInput.split("\n").map(s => s.trim()).filter(Boolean);
-    onSubmit({ ...form, images });
+    onSubmit(form);
   };
 
   return (
@@ -152,15 +151,14 @@ function ProductForm({
         </div>
 
         <div>
-          <Label htmlFor="images">Image URLs (ek URL per line)</Label>
-          <Textarea
-            id="images"
-            value={imageInput}
-            onChange={e => setImageInput(e.target.value)}
-            placeholder={"https://images.unsplash.com/...\nhttps://..."}
-            className="resize-none h-20 font-mono text-xs"
-          />
-          <p className="text-xs text-muted-foreground mt-1">Unsplash, Cloudinary, ya koi bhi direct image URL</p>
+          <Label>Product Images</Label>
+          <div className="mt-1.5">
+            <ImageUploader
+              value={form.images ?? []}
+              onChange={urls => set("images", urls)}
+              maxImages={8}
+            />
+          </div>
         </div>
 
         <div className="flex items-center gap-3 p-3 border rounded-lg">

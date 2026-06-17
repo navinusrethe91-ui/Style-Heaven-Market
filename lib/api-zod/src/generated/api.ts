@@ -140,6 +140,7 @@ export const ListProductsResponse = zod.object({
   "products": zod.array(zod.object({
   "id": zod.number(),
   "name": zod.string(),
+  "slug": zod.string().nullish(),
   "description": zod.string().nullish(),
   "price": zod.number(),
   "originalPrice": zod.number().nullish(),
@@ -178,6 +179,34 @@ export const CreateProductBody = zod.object({
 
 
 /**
+ * @summary Get product by SEO slug
+ */
+export const GetProductBySlugParams = zod.object({
+  "slug": zod.coerce.string()
+})
+
+export const GetProductBySlugResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "slug": zod.string().nullish(),
+  "description": zod.string().nullish(),
+  "price": zod.number(),
+  "originalPrice": zod.number().nullish(),
+  "discount": zod.number().nullish(),
+  "stock": zod.number(),
+  "images": zod.array(zod.string()).optional(),
+  "categoryId": zod.number(),
+  "categoryName": zod.string().nullish(),
+  "sellerId": zod.number().nullish(),
+  "sellerName": zod.string().nullish(),
+  "rating": zod.number().nullish(),
+  "reviewCount": zod.number().nullish(),
+  "isFeatured": zod.boolean().optional(),
+  "createdAt": zod.string().optional()
+})
+
+
+/**
  * @summary Get product by ID
  */
 export const GetProductParams = zod.object({
@@ -187,6 +216,7 @@ export const GetProductParams = zod.object({
 export const GetProductResponse = zod.object({
   "id": zod.number(),
   "name": zod.string(),
+  "slug": zod.string().nullish(),
   "description": zod.string().nullish(),
   "price": zod.number(),
   "originalPrice": zod.number().nullish(),
@@ -226,6 +256,7 @@ export const UpdateProductBody = zod.object({
 export const UpdateProductResponse = zod.object({
   "id": zod.number(),
   "name": zod.string(),
+  "slug": zod.string().nullish(),
   "description": zod.string().nullish(),
   "price": zod.number(),
   "originalPrice": zod.number().nullish(),
@@ -261,6 +292,7 @@ export const GetRelatedProductsParams = zod.object({
 export const GetRelatedProductsResponseItem = zod.object({
   "id": zod.number(),
   "name": zod.string(),
+  "slug": zod.string().nullish(),
   "description": zod.string().nullish(),
   "price": zod.number(),
   "originalPrice": zod.number().nullish(),
@@ -285,6 +317,7 @@ export const GetRelatedProductsResponse = zod.array(GetRelatedProductsResponseIt
 export const GetFeaturedProductsResponseItem = zod.object({
   "id": zod.number(),
   "name": zod.string(),
+  "slug": zod.string().nullish(),
   "description": zod.string().nullish(),
   "price": zod.number(),
   "originalPrice": zod.number().nullish(),
@@ -425,6 +458,7 @@ export const GetCartResponse = zod.object({
   "product": zod.object({
   "id": zod.number(),
   "name": zod.string(),
+  "slug": zod.string().nullish(),
   "description": zod.string().nullish(),
   "price": zod.number(),
   "originalPrice": zod.number().nullish(),
@@ -463,6 +497,7 @@ export const AddToCartResponse = zod.object({
   "product": zod.object({
   "id": zod.number(),
   "name": zod.string(),
+  "slug": zod.string().nullish(),
   "description": zod.string().nullish(),
   "price": zod.number(),
   "originalPrice": zod.number().nullish(),
@@ -512,6 +547,7 @@ export const UpdateCartItemResponse = zod.object({
   "product": zod.object({
   "id": zod.number(),
   "name": zod.string(),
+  "slug": zod.string().nullish(),
   "description": zod.string().nullish(),
   "price": zod.number(),
   "originalPrice": zod.number().nullish(),
@@ -549,6 +585,7 @@ export const RemoveFromCartResponse = zod.object({
   "product": zod.object({
   "id": zod.number(),
   "name": zod.string(),
+  "slug": zod.string().nullish(),
   "description": zod.string().nullish(),
   "price": zod.number(),
   "originalPrice": zod.number().nullish(),
@@ -578,6 +615,7 @@ export const RemoveFromCartResponse = zod.object({
 export const GetWishlistResponseItem = zod.object({
   "id": zod.number(),
   "name": zod.string(),
+  "slug": zod.string().nullish(),
   "description": zod.string().nullish(),
   "price": zod.number(),
   "originalPrice": zod.number().nullish(),
@@ -866,6 +904,7 @@ export const GetSellerProfileResponse = zod.object({
 export const ListSellerProductsResponseItem = zod.object({
   "id": zod.number(),
   "name": zod.string(),
+  "slug": zod.string().nullish(),
   "description": zod.string().nullish(),
   "price": zod.number(),
   "originalPrice": zod.number().nullish(),

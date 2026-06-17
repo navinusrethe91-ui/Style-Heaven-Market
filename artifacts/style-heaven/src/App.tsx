@@ -24,6 +24,7 @@ import AdminCoupons from "@/pages/admin/coupons";
 import SellerDashboard from "@/pages/seller/dashboard";
 import Products from "@/pages/products/index";
 import ProductDetail from "@/pages/products/detail";
+import ProductDetailBySlug from "@/pages/products/detail-by-slug";
 import Cart from "@/pages/cart";
 import Checkout from "@/pages/checkout";
 import Wishlist from "@/pages/wishlist";
@@ -71,6 +72,7 @@ function Router() {
           <Route path="/login" component={Login} />
           <Route path="/register" component={Register} />
           <Route path="/products" component={Products} />
+          <Route path="/product/:slug" component={ProductDetailBySlug} />
           <Route path="/products/:id" component={ProductDetail} />
 
           <Route path="/cart" component={() => <ProtectedRoute component={Cart} />} />

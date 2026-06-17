@@ -1,5 +1,6 @@
 import { useGetProduct, useListProductReviews, useGetRelatedProducts, useAddToCart, useAddToWishlist, getGetCartQueryKey, getGetProductQueryKey, getGetRelatedProductsQueryKey, getListProductReviewsQueryKey } from "@workspace/api-client-react";
 import { useParams, Link, useLocation } from "wouter";
+import { ShareButton } from "@/components/ShareButton";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Star, ShoppingCart, Heart, ShieldCheck, Truck, RefreshCw } from "lucide-react";
@@ -114,7 +115,15 @@ export default function ProductDetail() {
 
         {/* Product Info */}
         <div className="flex flex-col">
-          <h1 className="text-3xl font-bold mb-2">{product.name}</h1>
+          <div className="flex items-start justify-between gap-3 mb-2">
+            <h1 className="text-3xl font-bold flex-1">{product.name}</h1>
+            <ShareButton
+              productName={product.name}
+              productUrl={product.slug ? `/product/${product.slug}` : `/products/${product.id}`}
+              productImage={product.images?.[0]}
+              price={product.price}
+            />
+          </div>
           
           <div className="flex items-center gap-4 mb-4 text-sm">
             {product.rating && (

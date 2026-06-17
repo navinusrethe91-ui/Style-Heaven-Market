@@ -12,11 +12,13 @@ import couponsRouter from "./coupons";
 import sellersRouter from "./sellers";
 import usersRouter from "./users";
 import adminRouter from "./admin";
+import uploadRouter from "./upload";
 
 const router: IRouter = Router();
 
 router.use(healthRouter);
 router.use(authRouter);
+router.use(uploadRouter);
 router.use(productsRouter);
 router.use(categoriesRouter);
 router.use(bannersRouter);

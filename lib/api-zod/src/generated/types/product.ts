@@ -10,6 +10,8 @@ export interface Product {
   id: number;
   name: string;
   /** @nullable */
+  slug?: string | null;
+  /** @nullable */
   description?: string | null;
   price: number;
   /** @nullable */

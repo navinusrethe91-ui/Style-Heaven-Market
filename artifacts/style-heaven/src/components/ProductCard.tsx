@@ -18,7 +18,7 @@ export function ProductCard({ product }: ProductCardProps) {
       whileHover={{ y: -4 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
     >
-      <Link href={`/products/${product.id}`}>
+      <Link href={product.slug ? `/product/${product.slug}` : `/products/${product.id}`}>
         <Card className="h-full overflow-hidden flex flex-col cursor-pointer border-0 shadow-sm hover:shadow-md transition-shadow group bg-card">
           <div className="relative aspect-[4/5] overflow-hidden bg-muted">
             <img 
